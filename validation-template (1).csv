@@ -1,0 +1,4 @@
+case_id,scenario,input_used,expected_result,observed_result,status,evidence
+V-01,Normal case (standard calculation),"Full mock-input.json (24 records, 0 nulls)","All 24 rows calculate storage_gb * unit_cost cleanly; total cost = 4,409 units","24/24 records parsed; sum(requests) = 111,757, sum(storage_gb) = 164, total cost = 4,409.00",PASS,task3_usage_and_cost_output.csv & task3_usage_cost_chart.png
+V-02,Empty / missing-input case,Synthetic empty array [] or row missing unit_cost,Missing input flagged without silently substituting zero,Missing unit_cost produces NaN/error flag instead of silent replacement,PASS,Validation test run output
+V-03,Constraint violation case,Synthetic row with negative storage_gb: -5 or unit_cost: -10,Rejected as invalid because usage and cost cannot be negative,"Flagged by non-negative constraint check (storage_gb >= 0, unit_cost >= 0)",PASS,Validation test run output
